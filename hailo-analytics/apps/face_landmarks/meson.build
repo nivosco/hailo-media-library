@@ -31,6 +31,16 @@ executable('face_landmarks_app',
   install_dir: face_landmarks_install_dir,
 )
 
+# Face Landmarks Overlay App
+executable('face_landmarks_overlay_app',
+  'face_landmarks_overlay_app/main.cpp',
+  cpp_args : hailo_lib_args,
+  dependencies : [libhailo_analytics_dep, face_landmarks_pipeline_builder_dep, apps_common_dep],
+  gnu_symbol_visibility : 'default',
+  install: true,
+  install_dir: face_landmarks_install_dir + '/face_landmarks_overlay_app',
+)
+
 # Face Landmarks Dual Sensor App
 executable('face_landmarks_dual_sensor_app',
   'face_landmarks_dual_sensor_app/main.cpp',
